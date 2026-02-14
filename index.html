@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>株価チェック</title>
+</head>
+<body>
+
+<h1>株価チェック</h1>
+
+<input type="text" id="symbol" placeholder="銘柄コード">
+<button onclick="getStock()">検索</button>
+
+<div id="result"></div>
+
+<script>
+async function getStock() {
+    const symbol = document.getElementById("symbol").value;
+
+    const res = await fetch(`http://127.0.0.1:5000/stock?symbol=${symbol}`);
+    const data = await res.json();
+
+    document.getElementById("result").innerHTML =
+        `現在価格: ${data.price} 円`;
+}
+</script>
+
+</body>
+</html>
